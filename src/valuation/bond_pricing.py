@@ -3,8 +3,8 @@
 dirty = sum CF_k / (1 + y/m) ** n_k, where n_k is the time to flow k in coupon periods.
 When only one coupon period remains the same compounded formula is used (not the
 money-market simple-interest convention). clean = dirty - accrued.
-Float64 is used for iteration and bulk work; `price_decimal` is the monetary
-reference implementation and the two are tested against each other.
+Float64 is used for iteration, bulk work, interval bounds and risk measures; the
+reported fair value and dirty price use `price_decimal`. The two are tested together.
 """
 from __future__ import annotations
 

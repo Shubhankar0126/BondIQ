@@ -8,31 +8,31 @@
   "seed": 42,
   "engine_single_valuation": {
     "n": 300,
-    "p50_ms": 7.75,
-    "p95_ms": 11.55
+    "p50_ms": 7.3,
+    "p95_ms": 10.0
   },
   "engine_batch": {
     "bonds": 300,
-    "bonds_per_second": 840.3
+    "bonds_per_second": 907.5
   },
-  "api_startup_seconds": 4.3,
+  "api_startup_seconds": 3.1,
   "api_predict": {
     "n": 200,
-    "p50_ms": 16.7,
-    "p95_ms": 20.54
+    "p50_ms": 11.77,
+    "p95_ms": 16.7
   },
   "api_explain": {
     "n": 50,
-    "p50_ms": 21.66,
-    "p95_ms": 28.43
+    "p50_ms": 17.58,
+    "p95_ms": 24.9
   },
   "api_stress": {
     "n": 50,
-    "p50_ms": 16.75,
-    "p95_ms": 27.62
+    "p50_ms": 16.1,
+    "p95_ms": 21.91
   },
-  "api_throughput_rps_1_clients": 62.1,
-  "api_throughput_rps_8_clients": 39.6,
+  "api_throughput_rps_1_clients": 70.1,
+  "api_throughput_rps_8_clients": 46.6,
   "scaling": [
     {
       "multiplier": 1,

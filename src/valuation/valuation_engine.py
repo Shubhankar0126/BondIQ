@@ -118,7 +118,8 @@ class ValuationEngine:
         face = float(b["face_value"])
         base_spread = float(matrix_predict(self.bundle.matrix, f["notch"]))
         comp_value = self.price(p, f["comp_spread"], rate_shift) if np.isfinite(f["comp_spread"]) else None
-        _, dirty = price_decimal(p["schedule"], ytm, freq)
+        clean_dec, dirty = price_decimal(p["schedule"], float(np.clip(ytm, YIELD_FLOOR + 1e-6, YIELD_CAP)), freq)
+        value = float(clean_dec)          # reported monetary value comes from the Decimal path
         accrued = float(p["schedule"].accrued)
         money = lambda v: None if v is None else round(float(v), 2)
         observed = b.get("market_price")
