@@ -83,7 +83,13 @@ def generate(seed: int = 42, n_issuers: int = 220, n_bonds: int = 1400, n_months
             spread = max(spread, 0.0005)
             rf = float(np.interp(ttm, TENORS, curves[m]))
             price = clean_price(build_schedule(face, coupon, freq, issue, maturity, d, dc), rf + spread, freq)
-            trades = float(rng.poisson(1 + 70 * liq**2))
+            # activity in the 90 days BEFORE this observation, which may be none at all
+            trades = float(rng.poisson(70 * liq**3))
+            recency = float(int(rng.exponential(1 + 45 * illiq**2)))
+            if trades == 0:
+                recency = float(90 + int(rng.exponential(30 + 150 * illiq**2)))
+            else:
+                recency = min(recency, 89.0)
             rows.append({
                 "bond_id": f"BOND_{b + 1:05d}", "issuer": f"SynthIssuer {i + 1:03d}",
                 "face_value": face, "coupon_rate": coupon, "coupon_frequency": freq, "day_count": dc,
@@ -92,7 +98,7 @@ def generate(seed: int = 42, n_issuers: int = 220, n_bonds: int = 1400, n_months
                 "observation_date": d.isoformat(), "market_price": round(price, 4),
                 "trades_90d": trades,
                 "bid_ask_bps": np.nan if rng.random() < 0.07 else round(float((8 + 260 * illiq**2) * rng.lognormal(0, 0.25)), 1),
-                "days_since_last_trade": float(int(rng.exponential(1 + 45 * illiq**2))),
+                "days_since_last_trade": recency,
                 "volume_90d": np.nan if rng.random() < 0.06 else round(float(trades * size * 0.004 * rng.lognormal(0, 0.4)), 2),
                 "issue_size": size, "data_source": "SYNTHETIC",
             })

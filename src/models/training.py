@@ -130,8 +130,8 @@ def train(data_path, curves_path, bundle_path, metrics_path, seed: int = SEED) -
     best_ml = min(models, key=lambda k: comparison[k]["val"]["spread_bps"]["mae"])
     served = SELECTED
     gap = comparison[served]["val"]["spread_bps"]["mae"] / comparison[best_ml]["val"]["spread_bps"]["mae"] - 1
-    if gap > 0.03:
-        log.warning("monotone model trails %s by %.1f%% on validation", best_ml, gap * 100)
+    # The monotone model is served by design (coherent stress/rating responses); record what it costs.
+    log.info("monotone model vs best validation model %s: %+.1f%% MAE", best_ml, gap * 100)
     model = models[served]
 
     # Difficulty model from issuer-grouped out-of-fold residuals
@@ -205,7 +205,7 @@ def train(data_path, curves_path, bundle_path, metrics_path, seed: int = SEED) -
     meta = {
         "model_version": f"1.0.0+{digest[:8]}.s{seed}", "trained_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "dataset_sha256": digest, "dataset_label": "SYNTHETIC" if synthetic else "user supplied",
-        "served_model": served, "best_validation_ml_model": best_ml, "seed": seed, "features": FEATURES,
+        "served_model": served, "best_validation_ml_model": best_ml, "monotone_validation_cost": round(float(gap), 4), "seed": seed, "features": FEATURES,
         "split_rows": {k: int(len(v)) for k, v in splits.items()},
         "split_dates": {k: [str(v.observation_date.min().date()), str(v.observation_date.max().date())] for k, v in splits.items()},
         "issuers": {k: len(v) for k, v in groups.items()},

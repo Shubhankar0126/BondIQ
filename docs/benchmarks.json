@@ -1,0 +1,56 @@
+{
+  "environment": {
+    "cpus": 2,
+    "machine": "x86_64",
+    "python": "3.13.18",
+    "os": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39"
+  },
+  "seed": 42,
+  "engine_single_valuation": {
+    "n": 300,
+    "p50_ms": 7.75,
+    "p95_ms": 11.55
+  },
+  "engine_batch": {
+    "bonds": 300,
+    "bonds_per_second": 840.3
+  },
+  "api_startup_seconds": 4.3,
+  "api_predict": {
+    "n": 200,
+    "p50_ms": 16.7,
+    "p95_ms": 20.54
+  },
+  "api_explain": {
+    "n": 50,
+    "p50_ms": 21.66,
+    "p95_ms": 28.43
+  },
+  "api_stress": {
+    "n": 50,
+    "p50_ms": 16.75,
+    "p95_ms": 27.62
+  },
+  "api_throughput_rps_1_clients": 62.1,
+  "api_throughput_rps_8_clients": 39.6,
+  "scaling": [
+    {
+      "multiplier": 1,
+      "observations": 14939,
+      "preprocessing": 9.38,
+      "training_and_evaluation": 15.1,
+      "total": 25.22,
+      "bundle_mb": 2.7,
+      "test_seen_spread_mae_bps": 24.7
+    },
+    {
+      "multiplier": 10,
+      "observations": 154087,
+      "preprocessing": 226.03,
+      "training_and_evaluation": 82.49,
+      "total": 312.39,
+      "bundle_mb": 14.9,
+      "test_seen_spread_mae_bps": 27.17
+    }
+  ]
+}

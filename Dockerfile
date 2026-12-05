@@ -8,4 +8,4 @@ COPY . .
 RUN useradd -m bondiq && chown -R bondiq /app
 USER bondiq
 EXPOSE 8000 8501
-CMD ["sh", "-c", "sh scripts/startup.sh && exec uvicorn src.api.main:app --host 0.0.0.0 --port 8000"]
+CMD ["sh", "-c", "sh scripts/startup.sh && OMP_NUM_THREADS=1 exec uvicorn src.api.main:app --host 0.0.0.0 --port 8000"]

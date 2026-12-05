@@ -24,8 +24,8 @@ if "stress" in st.session_state:
     lo = [base["lower_bound"], *t.lower_bound]
     fig = go.Figure()
     if None not in hi:
-        fig.add_scatter(x=x, y=hi, line=dict(width=0), showlegend=False)
-        fig.add_scatter(x=x, y=lo, fill="tonexty", line=dict(width=0), name="90% prediction interval")
+        fig.add_scatter(x=x, y=hi, mode="lines", line=dict(width=0), showlegend=False)
+        fig.add_scatter(x=x, y=lo, mode="lines", fill="tonexty", fillcolor="rgba(77,163,255,0.18)", line=dict(width=0), name="90% prediction interval")
     fig.add_scatter(x=x, y=mid, mode="lines+markers", name="Estimate", line=dict(color=ACCENT))
     fig.update_layout(title="Valuation sensitivity to liquidity deterioration")
     show(fig, 380)
