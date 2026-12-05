@@ -1,0 +1,9 @@
+.git
+.venv
+__pycache__
+.pytest_cache
+.hypothesis
+data/*.db
+data/sample/*.csv
+models/trained
+models/metadata

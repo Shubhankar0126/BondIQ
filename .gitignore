@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+.env
+.venv/
+data/*.db
+data/sample/*.csv
+data/processed/
+models/trained/splits/
+models/trained/
+models/metadata/

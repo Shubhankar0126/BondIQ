@@ -1,0 +1,20 @@
+services:
+  api:
+    build: .
+    image: bondiq:1.0.0
+    ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import httpx;httpx.get('http://127.0.0.1:8000/api/v1/health').raise_for_status()"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+  ui:
+    image: bondiq:1.0.0
+    pull_policy: never
+    command: ["streamlit", "run", "frontend/app.py", "--server.address", "0.0.0.0", "--server.port", "8501"]
+    environment:
+      BONDIQ_API_URL: http://api:8000
+    ports: ["8501:8501"]
+    depends_on:
+      api:
+        condition: service_healthy
