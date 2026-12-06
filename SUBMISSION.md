@@ -1,9 +1,9 @@
 # Problem 2 — Illiquid Asset Valuation & Uncertainty Calibration
 
-**Candidate Name:** [Candidate Full Name]
-**Institution & Roll Identifier:** [College Name | Roll Number]
-**GitHub Repository Link:** [Repository URL]
-**Target Commit Hash:** [Actual Git SHA]
+**Candidate Name:** [Shubhankar Pandey]
+**Institution & Roll Identifier:** [Vellore Institute of Technology | 23BAI11053]
+**GitHub Repository Link:** [https://github.com/Shubhankar0126/BondIQ]
+**Target Commit Hash:** [cdd770a653e4c29e0710055259d42c02fbd60cdc]
 
 ## 1. Problem Definition
 Illiquid bonds lack reliable recent prices. A useful system must estimate fair value, quantify uncertainty, explain itself, and never present estimates as trades.
